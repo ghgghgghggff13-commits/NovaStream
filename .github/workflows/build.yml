@@ -8,6 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q ./*.zip -d proj
+      - name: Fix Gradle script
+        run: |
+          sed -i '1i import java.util.Properties' proj/app/build.gradle.kts
+          sed -i 's/java\.util\.Properties()/Properties()/' proj/app/build.gradle.kts
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
